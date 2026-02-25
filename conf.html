@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICAIES³ 2026 | Enhanced Professional</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+            rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- REFINED PALETTE --- */
+            --primary: #0f172a; /* Slate 900 */
+            --primary-light: #334155; /* Slate 700 */
+            --accent: #ca8a04; /* Gold 600 */
+            --accent-hover: #a16207; /* Gold 700 */
+
+            --bg-body: #f8fafc; /* Slate 50 */
+            --bg-surface: #ffffff;
+            --bg-alt: #f1f5f9; /* Slate 100 */
+
+            --text-main: #1e293b; /* Slate 800 */
+            --text-muted: #64748b; /* Slate 500 */
+
+            --border: #e2e8f0; /* Slate 200 */
+
+            /* Shadows & Glass */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+
+            /* Transitions */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .bg-white {
+            background: var(--bg-surface);
+        }
+
+        .bg-alt {
+            background: var(--bg-alt);
+        }
+
+        /* --- UTILITIES --- */
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .fw-bold {
+            font-weight: 600;
+        }
+
+        /* --- ANIMATIONS (Scroll Reveal) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s var(--ease-out);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s var(--ease-out);
+            cursor: pointer;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.03);
+        }
+
+        /* Mobile Nav Toggle Button */
+        #nav-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            height: 70px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            top: 10px;
+            width: 95%;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            background: var(--bg-body);
+            overflow: hidden;
+        }
+
+        /* Subtle Abstract Background */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.5;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            top: -10%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: #e0f2fe;
+        }
+
+        .orb-2 {
+            bottom: -10%;
+            left: -5%;
+            width: 600px;
+            height: 600px;
+            background: #fef3c7;
+            animation-delay: -5s;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-badge i {
+            color: var(--accent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 24px;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- CARDS & GRID --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(202, 138, 4, 0.3);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #fefce8;
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- SECTION HEADERS --- */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- TRACKS (List Style) --- */
+        .track-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .track-list li::before {
+            content: 'check_circle';
+            font-family: 'Material Symbols Rounded';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        /* --- TIMELINE --- */
+        .timeline-scroll {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 20px 0 40px 0;
+            scrollbar-width: thin;
+        }
+
+        .timeline-card {
+            min-width: 260px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .timeline-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display';
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-open {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-closed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-upcoming {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        /* --- PRICING TABLE --- */
+        .pricing-table {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .pricing-header {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-row:hover:not(.pricing-header) {
+            background: #fafafa;
+        }
+
+        /* --- TEAM GRID --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .team-card:hover {
+            background: white;
+            border-color: var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #94a3b8;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .footer-top {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-brand h2 {
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .footer-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display';
+        }
+
+        .footer-links a {
+            display: block;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+
+            #nav-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--glass-bg);
+                backdrop-filter: blur(12px);
+                position: absolute;
+                top: 75px;
+                right: 20px;
+                width: 220px;
+                border-radius: 16px;
+                padding: 20px;
+                border: var(--glass-border);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links .btn {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .nav-links a.btn-primary {
+                display: none;
+            }
+
+            .pricing-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hero-badge {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+    <a href="#" class="logo">
+        <span class="material-symbols-rounded">school</span>
+        ICAIES³ 2026
+    </a>
+    <div class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#tracks" class="nav-link">Tracks</a>
+        <a href="#dates" class="nav-link">Timeline</a>
+        <a href="#registration" class="nav-link">Registration</a>
+        <a href="#committee" class="nav-link">Team</a>
+        <a href="https://cmt3.research.microsoft.com/" class="btn btn-primary" style="padding: 8px 20px;">
+            Submit Paper <span class="material-symbols-rounded" style="font-size: 1rem;">arrow_forward</span>
+        </a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px;">
+        <button id="nav-toggle" aria-label="Toggle navigation">
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+
+    <div class="hero-content">
+        <div class="reveal active">
+            <div class="hero-badge">
+                <span class="material-symbols-rounded">event</span>
+                October 21-22, 2026 • Hybrid Mode
+            </div>
+            <h1>Advances in AI-Enabled <br> <span style="color: var(--accent);">Intelligent & Secure</span> Systems
+            </h1>
+            <p class="hero-subtitle delay-100">
+                Join the premier international forum organized by <strong>Amity Institute of Information
+                Technology</strong> in collaboration with IEEE Student Branch, IQAC & Bihar Regiment Centre.
+            </p>
+
+            <div class="hero-actions delay-200">
+                <a href="#tracks" class="btn btn-primary">
+                    Call for Papers <span class="material-symbols-rounded">description</span>
+                </a>
+                <a href="#about" class="btn btn-outline">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section-padding bg-alt">
+    <div class="container">
+        <div class="section-header reveal">
+            <h2>The Institute & Vision</h2>
+            <p>Fostering innovation through academic excellence and research.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card reveal delay-100">
+                <div class="card-icon"><span class="material-symbols-rounded">account_balance</span></div>
+                <h3>Amity University</h3>
+                <p class="text-muted" style="margin-top: 12px;">
+                    A landmark project revolutionizing higher education in Bihar using globally benchmarked,
+                    research-oriented methodology. Part of the Amity Education Group with 200,000+ students
+                    worldwide.
+                </p>
+            </div>
+            <div class="card reveal delay-200">
+                <div class="card-icon"><span class="material-symbols-rounded">school</span></div>
+                <h3>About AIIT</h3>
+                <p class="text-muted" style="margin-top: 12px;">
+                    Embodying the philosophy of Founder President Dr. Ashok K. Chauhan. We focus on total
+                    education—academic excellence, character building, and talent nurturing across UG, PG & Research
+                    programs.
+                </p>
+            </div>
+            <div class="card reveal delay-300">
+                <div class="card-icon"><span class="material-symbols-rounded">lightbulb</span></div>
+                <h3>Conference Goal</h3>
+                <p class="text-muted" style="margin-top: 12px;">
+                    To address the critical demand for intelligent, secure, and scalable AI systems. A platform for
+                    researchers to explore next-gen solutions powered by secure infrastructures.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="tracks" class="section-padding bg-white">
+    <div class="container">
+        <div class="section-header reveal">
+            <h2>Conference Tracks</h2>
+            <p>Comprehensive topics covering the future of AI.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card reveal">
+                <h3><span class="text-accent">01.</span> Intelligent Systems</h3>
+                <ul class="track-list" style="margin-top: 20px;">
+                    <li>Machine Learning & Deep Learning</li>
+                    <li>Explainable & Trustworthy AI</li>
+                    <li>Intelligent Agents</li>
+                    <li>Cognitive Computing</li>
+                </ul>
+            </div>
+            <div class="card reveal delay-100">
+                <h3><span class="text-accent">02.</span> Secure Computing</h3>
+                <ul class="track-list" style="margin-top: 20px;">
+                    <li>AI for Cybersecurity</li>
+                    <li>Privacy-Preserving ML</li>
+                    <li>Blockchain & Distributed Ledger</li>
+                    <li>Adversarial Defense</li>
+                </ul>
+            </div>
+            <div class="card reveal delay-200">
+                <h3><span class="text-accent">03.</span> Scalable HPC</h3>
+                <ul class="track-list" style="margin-top: 20px;">
+                    <li>Cloud, Edge & Fog Architectures</li>
+                    <li>Distributed Computing</li>
+                    <li>Green Computing</li>
+                    <li>Scalable Data Processing</li>
+                </ul>
+            </div>
+            <div class="card reveal">
+                <h3><span class="text-accent">04.</span> Networking</h3>
+                <ul class="track-list" style="margin-top: 20px;">
+                    <li>AI-Driven Optimizaton</li>
+                    <li>5G/6G Networks</li>
+                    <li>SDN and NFV</li>
+                </ul>
+            </div>
+            <div class="card reveal delay-100">
+                <h3><span class="text-accent">05.</span> IoT & CPS</h3>
+                <ul class="track-list" style="margin-top: 20px;">
+                    <li>Smart Cities & Homes</li>
+                    <li>Industrial IoT</li>
+                    <li>Sensor Networks</li>
+                </ul>
+            </div>
+            <div class="card reveal delay-200">
+                <h3><span class="text-accent">06.</span> Emerging Tech</h3>
+                <ul class="track-list" style="margin-top: 20px;">
+                    <li>Quantum-Inspired AI</li>
+                    <li>Digital Twins & Metaverse</li>
+                    <li>Web3 & Decentralized Systems</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="reveal delay-300"
+             style="margin-top: 60px; padding: 40px; background: var(--bg-body); border-radius: 16px; border: 1px dashed var(--border); text-align: center;">
+            <h3 style="margin-bottom: 20px;">Publication Opportunities</h3>
+            <div style="display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;">
+                <div style="max-width: 400px;">
+                    <span class="material-symbols-rounded text-accent" style="font-size: 2rem;">menu_book</span>
+                    <h4 style="font-size: 1.1rem; margin: 10px 0;">No APC (Free)</h4>
+                    <p class="text-muted">Conference Proceedings (Edited Book with ISBN/DOI). Selected extended
+                        papers in Scopus Indexed Books.</p>
+                </div>
+                <div style="max-width: 400px;">
+                        <span class="material-symbols-rounded text-accent"
+                              style="font-size: 2rem;">workspace_premium</span>
+                    <h4 style="font-size: 1.1rem; margin: 10px 0;">Journal Publication</h4>
+                    <p class="text-muted">High quality papers sent to Scopus/WoS Journals (APC Applicable). e.g., J.
+                        Discrete Math. Sci & Crypto (Q1).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="dates" class="section-padding bg-alt">
+    <div class="container">
+        <div class="section-header reveal">
+            <h2>Important Dates</h2>
+            <p>Mark your calendar for these critical deadlines.</p>
+        </div>
+
+        <div class="timeline-scroll reveal delay-100">
+            <div class="timeline-card">
+                <div class="status-badge status-open">Open</div>
+                <div class="timeline-date" style="margin-top: 15px;">15 Mar</div>
+                <div class="timeline-label">Submission Opens</div>
+                <p class="text-muted" style="font-size: 0.9rem;">Portal opens for full paper submission.</p>
+            </div>
+            <div class="timeline-card" style="border-color: var(--accent);">
+                <div class="status-badge status-upcoming">Deadline</div>
+                <div class="timeline-date" style="margin-top: 15px; color: var(--accent);">10 Sept</div>
+                <div class="timeline-label">Submission Closes</div>
+                <p class="text-muted" style="font-size: 0.9rem;">Strict deadline for all tracks & posters.</p>
+            </div>
+            <div class="timeline-card">
+                <div class="status-badge status-upcoming">Upcoming</div>
+                <div class="timeline-date" style="margin-top: 15px;">20 Sept</div>
+                <div class="timeline-label">Notification</div>
+                <p class="text-muted" style="font-size: 0.9rem;">Acceptance notification sent to authors.</p>
+            </div>
+            <div class="timeline-card">
+                <div class="status-badge status-upcoming">Upcoming</div>
+                <div class="timeline-date" style="margin-top: 15px;">05 Oct</div>
+                <div class="timeline-label">Registration</div>
+                <p class="text-muted" style="font-size: 0.9rem;">Camera-ready paper & registration.</p>
+            </div>
+            <div class="timeline-card" style="background: var(--primary); color: white;">
+                <div class="status-badge" style="background: rgba(255,255,255,0.2); color: white;">Event</div>
+                <div class="timeline-date" style="margin-top: 15px; color: white;">21-22 Oct</div>
+                <div class="timeline-label" style="color: rgba(255,255,255,0.7);">Conference</div>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Amity University Patna (Hybrid).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="registration" class="section-padding bg-white">
+    <div class="container">
+        <div class="section-header reveal">
+            <h2>Registration Details</h2>
+            <p>Early bird registration open until 25th Sept 2026.</p>
+        </div>
+
+        <div class="pricing-table reveal delay-100">
+            <div class="pricing-row pricing-header">
+                <div>Category</div>
+                <div>Paper Fee</div>
+                <div>Mode</div>
+            </div>
+            <div class="pricing-row">
+                <div class="fw-bold">University Students</div>
+                <div>Standard</div>
+                <div class="text-muted">Hybrid</div>
+            </div>
+            <div class="pricing-row">
+                <div class="fw-bold">Research Scholars</div>
+                <div>Discounted</div>
+                <div class="text-muted">Full-Time Only</div>
+            </div>
+            <div class="pricing-row">
+                <div class="fw-bold">Faculties</div>
+                <div>Standard</div>
+                <div class="text-muted">Hybrid</div>
+            </div>
+            <div class="pricing-row">
+                <div class="fw-bold">Industry & Others</div>
+                <div>Corporate</div>
+                <div class="text-muted">Hybrid</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <p class="text-muted reveal delay-200">Payments via Demand Draft / NEFT in favor of "Amity University,
+                Patna".</p>
+        </div>
+    </div>
+</section>
+
+<section id="posters" class="section-padding bg-alt">
+    <div class="container">
+        <div class="card reveal"
+             style="border:none; background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%); color: white;">
+            <div
+                    style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; justify-content: space-between;">
+                <div style="max-width: 600px;">
+                    <h2 style="color: white; margin-bottom: 20px;">Poster Presentation</h2>
+                    <p style="opacity: 0.9; margin-bottom: 30px;">
+                        Showcase your research visually. Abstracts published in Conference Abstract Book. Max 2
+                        candidates per poster.
+                    </p>
+                    <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px;">
+                        <li style="display: flex; align-items: center; gap: 8px;"><span
+                                class="material-symbols-rounded text-accent">aspect_ratio</span> 36" x 48" Portrait
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 8px;"><span
+                                class="material-symbols-rounded text-accent">title</span> Title 72pt+</li>
+                        <li style="display: flex; align-items: center; gap: 8px;"><span
+                                class="material-symbols-rounded text-accent">print</span> Matte/Satin Finish</li>
+                        <li style="display: flex; align-items: center; gap: 8px;"><span
+                                class="material-symbols-rounded text-accent">format_paint</span> High-Res Graphics
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="committee" class="section-padding bg-white">
+    <div class="container">
+        <div class="section-header reveal">
+            <h2>Organizing Team</h2>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-bottom: 60px;"
+             class="reveal">
+            <div class="team-card">
+                <div class="avatar-placeholder"><span class="material-symbols-rounded">person_celebrate</span></div>
+                <h4 style="font-size: 1.1rem;">Dr. Ashok K. Chauhan</h4>
+                <p class="text-accent">Chief Patron</p>
+                <p class="text-muted" style="font-size: 0.85rem;">Founder President, Amity Education Group</p>
+            </div>
+            <div class="team-card">
+                <div class="avatar-placeholder"><span class="material-symbols-rounded">school</span></div>
+                <h4 style="font-size: 1.1rem;">Prof. (Dr.) Vivekanand Pandey</h4>
+                <p class="text-accent">Patron</p>
+                <p class="text-muted" style="font-size: 0.85rem;">Vice-Chancellor, Amity Patna</p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin-bottom: 40px; font-size: 1.5rem;" class="reveal">Convenors & Core Team
+        </h3>
+        <div class="team-grid reveal">
+            <div class="team-card bg-alt">
+                <h4>Prof. (Dr.) Rashmi Shekhar</h4>
+                <p class="text-muted">Director AIIT</p>
+            </div>
+            <div class="team-card bg-alt">
+                <h4>Mr. Sarvesh Kumar</h4>
+                <p class="text-muted">Convenor</p>
+            </div>
+            <div class="team-card bg-alt">
+                <h4>Mr. Vikash Kumar</h4>
+                <p class="text-muted">Convenor</p>
+            </div>
+            <div class="team-card bg-alt">
+                <h4>Dr. Naveen Kumar</h4>
+                <p class="text-muted">Co-Convenor</p>
+            </div>
+        </div>
+
+        <div class="reveal delay-200" style="margin-top: 60px; text-align: center;">
+            <p class="text-muted" style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                <strong>Members:</strong> Dr. Sushant Kumar Dubey • Dr. Ravi Kumar • Dr. Vinay Shankar • Dr. Arvind
+                Kumar Mishra • Dr. Upasana • Mr. Abhinav Sahay • Mr. S.S Dwivedi • Mr. Ramesh Kumar • Ms. Anu Priya
+                • Ms. Khushboo • Ms. Sakshi Pandey • Ms. Roshni Sharma • Mr. Niraj Kumar Rai • Mr. Suryanarayan Ojha
+                • Mr. Amar Kumar • Mr. Ranjit Choudhary • Ms. Priyadarshini Gupta • Mr. Sunil Kumar
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-top">
+        <div class="footer-brand">
+            <h2>ICAIES³ 2026</h2>
+            <p style="opacity: 0.7; line-height: 1.6;">
+                The premier forum for AI, Security & Scalable Systems.<br>
+                Amity University Patna, Bailey Road.
+            </p>
+        </div>
+        <div class="footer-links">
+            <div class="footer-title">Contact</div>
+            <p style="margin-bottom: 15px;">
+                <strong>Prof. Vikash Kumar</strong><br>
+                <span class="text-accent">+91-9430800553</span>
+            </p>
+            <p>
+                <strong>Prof. Sarvesh Kumar</strong><br>
+                <span class="text-accent">+91-6394766348</span>
+            </p>
+        </div>
+        <div class="footer-links" style="display: flex; flex-direction: column;">
+            <div class="footer-title">Quick Links</div>
+            <a href="#about">About Conference</a>
+            <a href="#dates">Important Dates</a>
+            <a href="#registration">Registration</a>
+            <a href="https://cmt3.research.microsoft.com/">Submit Paper</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            &copy; 2026 ICAIES³ Conference. All Rights Reserved. Not an official University page.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Scroll Reveal
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Navbar Scrolled Effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+
+        // Swap menu icon to close icon
+        const icon = navToggle.querySelector('span');
+        if (navLinks.classList.contains('active')) {
+            icon.textContent = 'close';
+        } else {
+            icon.textContent = 'menu';
+        }
+    });
+</script>
+</body>
+
+</html>
